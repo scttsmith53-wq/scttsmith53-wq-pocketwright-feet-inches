@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Feet &amp; Inches</string>
+    <string name="title_activity_main">Feet &amp; Inches</string>
+    <string name="package_name">com.infinitydigitaldev.pocketwright.feetinches</string>
+    <string name="custom_url_scheme">com.infinitydigitaldev.pocketwright.feetinches</string>
+</resources>

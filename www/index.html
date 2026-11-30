@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; frame-ancestors 'self'; form-action 'none'">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#1F2B38">
+<title>Pocketwright: Feet &amp; Inches</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div id="app">
+  <header class="top">
+    <div class="brand"><img src="icon.svg" alt="" width="28" height="28"><div><b>Pocketwright</b><span>Feet &amp; Inches</span></div></div>
+    <button class="prec" id="precBtn" aria-label="Rounding precision">1/16"</button>
+  </header>
+
+  <main>
+    <!-- CALCULATE -->
+    <section id="view-calc" class="view active" aria-label="Calculator">
+      <div class="readout">
+        <div class="entry" id="entry" aria-live="polite"><span class="ph">Try 5' 3 1/2" + 2' 10 3/4"</span></div>
+        <div class="result" id="result"></div>
+        <div class="note" id="note"></div>
+        <svg class="rule" id="rule" viewBox="0 0 320 44" aria-hidden="true"></svg>
+        <ul class="alts" id="alts"></ul>
+      </div>
+      <details class="tape" id="tapeBox">
+        <summary>Tape <span id="tapeCount"></span></summary>
+        <ol id="tape"></ol>
+      </details>
+      <div class="strip" id="strip" aria-label="Quick fractions and units"></div>
+      <div class="pad" id="pad">
+        <button data-k="'" class="u">ft</button><button data-k='"' class="u">in</button><button data-k="/" class="u" aria-label="fraction bar">a⁄b</button><button data-k="(" class="g">(</button><button data-k=")" class="g">)</button>
+        <button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button><button data-k="BS" class="g" aria-label="backspace">⌫</button><button data-k="C" class="g">C</button>
+        <button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button><button data-k=" × " class="o" aria-label="times">×</button><button data-k=" ÷ " class="o" aria-label="divide">÷</button>
+        <button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button><button data-k=" + " class="o" aria-label="plus">+</button><button data-k=" − " class="o" aria-label="minus">−</button>
+        <button data-k="0">0</button><button data-k=".">.</button><button data-k=" " class="g" aria-label="space, for mixed numbers like 3 1/2">␣</button><button data-k="=" class="eq">=</button>
+      </div>
+    </section>
+
+    <!-- LAYOUT -->
+    <section id="view-layout" class="view" aria-label="Layout tools">
+      <div class="seg" role="tablist">
+        <button class="on" data-tool="oc">On-center</button><button data-tool="div">Divide</button><button data-tool="gap">Equal gaps</button>
+      </div>
+      <form id="layoutForm" class="lform" autocomplete="off">
+        <label>Span <input name="span" value="16'" inputmode="text"></label>
+        <label data-for="oc">Spacing (on center) <input name="oc" value="16&quot;"></label>
+        <label data-for="div" hidden>Equal parts <input name="parts" value="3" inputmode="numeric"></label>
+        <label data-for="gap" hidden>Member width <input name="width" value="1 1/2&quot;"></label>
+        <label data-for="gap" hidden>Max gap <input name="maxgap" value="4&quot;"></label>
+        <p class="hint">Type measurements the same way as on the calculator: <span class="nb">16'</span> or <span class="nb">10' 2 1/2"</span> or <span class="nb">3.2 m</span>.</p>
+      </form>
+      <div class="lout" id="layoutOut" aria-live="polite"></div>
+      <p class="caution">Check critical measurements on site before cutting. Layout marks are measured from the starting end.</p>
+    </section>
+
+    <!-- SETTINGS -->
+    <section id="view-set" class="view" aria-label="Settings">
+      <h2>Round fractions to</h2>
+      <div class="seg" id="denSeg"><button data-den="8">1/8"</button><button data-den="16">1/16"</button><button data-den="32">1/32"</button><button data-den="64">1/64"</button></div>
+      <h2>Show lengths as</h2>
+      <div class="seg wrap" id="modeSeg"><button data-mode="ftin">Feet-inches</button><button data-mode="in">Inches</button><button data-mode="decft">Decimal feet</button><button data-mode="metric">Metric</button></div>
+      <h2>How to enter</h2>
+      <ul class="help">
+        <li><b>5' 3 1/2"</b> &nbsp;feet, inches and a fraction. Use ␣ between 3 and 1/2.</li>
+        <li><b>5' 3</b> &nbsp;a plain number after feet counts as inches.</li>
+        <li><b>16' × 8'</b> &nbsp;gives square feet. Add <b>× 4"</b> for cubic feet and yards.</li>
+        <li><b>2' 6" × 4</b> &nbsp;a length times a number stays a length.</li>
+        <li><b>8' ÷ 16"</b> &nbsp;a length divided by a length gives a count.</li>
+        <li>Metric works too: <b>2 m 30 cm</b>, <b>45 mm</b>.</li>
+      </ul>
+      <button class="wide" id="clearTape">Clear the tape</button>
+      <p class="about">Pocketwright: Feet &amp; Inches 1.0.0. A Pocketwright by Infinity Digital Development app. The developer and seller is Scott Smith. Works offline. No accounts, ads or tracking, and nothing you enter leaves this device. <a href="privacy.html">Privacy policy</a></p>
+    </section>
+  </main>
+
+  <nav class="tabs" role="tablist">
+    <button class="on" data-view="calc"><svg viewBox="0 0 24 24"><path d="M5 3h14v18H5zM8 6h8v3H8zM8 12h2v2H8zm3 0h2v2h-2zm3 0h2v2h-2zM8 16h2v2H8zm3 0h2v2h-2zm3 0h2v2h-2z"/></svg>Calculate</button>
+    <button data-view="layout"><svg viewBox="0 0 24 24"><path d="M2 9h20v6H2zm3 0v3m3-3v4m3-4v3m3-3v4m3-3v3m3-3v4"/></svg>Layout</button>
+    <button data-view="set"><svg viewBox="0 0 24 24"><path d="M4 7h10m4 0h2M4 17h2m4 0h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>Settings</button>
+  </nav>
+</div>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

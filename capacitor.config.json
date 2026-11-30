@@ -1,0 +1,8 @@
+{
+  "appId": "com.infinitydigitaldev.pocketwright.feetinches",
+  "appName": "Feet & Inches",
+  "webDir": "www",
+  "backgroundColor": "#F4EFE4",
+  "android": { "allowMixedContent": false, "webContentsDebuggingEnabled": false },
+  "ios": { "contentInset": "never", "limitsNavigationsToAppBoundDomains": true }
+}

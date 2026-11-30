@@ -1,0 +1,117 @@
+# Pocketwright: Feet & Inches: in-app UI text
+
+## Screen text (index.html)
+- Pocketwright: Feet & Inches
+- Pocketwright
+- Feet & Inches
+- 1/16"
+- Try 5' 3 1/2" + 2' 10 3/4"
+- Tape
+- ft
+- in
+- a⁄b
+- (
+- )
+- 7
+- 8
+- 9
+- ⌫
+- C
+- 4
+- 5
+- 6
+- ×
+- ÷
+- 1
+- 2
+- 3
+- +
+- −
+- 0
+- .
+- ␣
+- =
+- On-center
+- Divide
+- Equal gaps
+- Span
+- Spacing (on center)
+- Equal parts
+- Member width
+- Max gap
+- Type measurements the same way as on the calculator:
+- 16'
+- or
+- 10' 2 1/2"
+- or
+- 3.2 m
+- .
+- Check critical measurements on site before cutting. Layout marks are measured from the starting end.
+- Round fractions to
+- 1/8"
+- 1/16"
+- 1/32"
+- 1/64"
+- Show lengths as
+- Feet-inches
+- Inches
+- Decimal feet
+- Metric
+- How to enter
+- 5' 3 1/2"
+- feet, inches and a fraction. Use ␣ between 3 and 1/2.
+- 5' 3
+- a plain number after feet counts as inches.
+- 16' × 8'
+- gives square feet. Add
+- × 4"
+- for cubic feet and yards.
+- 2' 6" × 4
+- a length times a number stays a length.
+- 8' ÷ 16"
+- a length divided by a length gives a count.
+- Metric works too:
+- 2 m 30 cm
+- ,
+- 45 mm
+- .
+- Clear the tape
+- Pocketwright: Feet & Inches 1.0.0. A Pocketwright by Infinity Digital Development app. The developer and seller is Scott Smith. Works offline. No accounts, ads or tracking, and nothing you enter leaves this device.
+- Privacy policy
+- Calculate
+- Layout
+- Settings
+
+## Error messages
+- ${label} must be more than zero.
+- ${label} needs a length, like 16' or 16".
+- A fraction needs a bottom number above zero.
+- Add a unit after that number.
+- Can't divide a plain number by a length.
+- Don't know "${rest[0]}".
+- Enter a measurement.
+- Finish the entry.
+- Members must be a whole number from 1 to 500.
+- Missing a closing ).
+- Missing a number.
+- No earlier answer yet.
+- Parts must be a whole number from 2 to 500.
+- Put a number before the unit.
+- That would be beyond cubic units. Check the units.
+- The members don't fit in that span.
+- Two numbers in a row. Add an operator or a unit.
+- Use ÷ to divide. A slash is only for fractions like 3/8.
+
+## Layout result templates (values filled in at runtime; member/space/gap are singular when the count is 1)
+-  ${plural(r.count, 'member', 'members')} ${plural(r.count - 1, 'space', 'spaces')}, with a member at each end. Last space: ${L(r.lastGap)}. Plates, corners and openings not included. 
+-  ${L(r.part)} Each part. Marks from the start: ${list(r.marks)}
+-  ${plural(r.count, 'member', 'members')} ${gapLine} 
+-  ${esc(err.message)} 
+
+## Other runtime strings
+- ≈ rounded to the nearest 1/16" (shown on the calculator and the layout tools only when a shown value was rounded; the denominator follows the setting)
+- area / volume labels under results
+- Layout list labels: "Marks between the end members, from the start:" (On-center), "Marks from the start:" (Divide), "Near edge of each member, from the start:" (Equal gaps)
+- Placeholder: Try 5' 3 1/2" + 2' 10 3/4"
+- More errors: There is an extra ). / A unit is in the wrong place. / Missing an operator. / Can't add or subtract a length and a plain number. Add a unit, like 3" or 3'.
+- Equal gaps special cases: "No members needed: the whole span is within the max gap." otherwise "<n> equal gaps of <gap>, including both ends."

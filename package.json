@@ -1,0 +1,23 @@
+{
+  "name": "pocketwright-feet-inches",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Pocketwright: Feet & Inches, a Pocketwright by Infinity Digital Development app. Developer: Scott Smith.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "serve": "python3 -m http.server 8080 --directory www",
+    "icons": "python3 scripts/make_assets.py",
+    "shots": "python3 scripts/make_screenshots.py",
+    "sync": "npx cap sync"
+  },
+  "license": "UNLICENSED",
+  "dependencies": {
+    "@capacitor/android": "^8.6.3",
+    "@capacitor/core": "^8.6.3",
+    "@capacitor/ios": "^8.6.3"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^8.6.3"
+  }
+}
